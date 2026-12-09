@@ -1,5 +1,5 @@
 
-import { useEffect, useState } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import './App.css'
 import { supabase } from './supabase'
 import FotosAdmin from './FotosAdmin'
@@ -96,7 +96,7 @@ type FormularioContrato = {
 
 const configuracaoInicial: ConfigSite = {
   id: 1,
-  nome_servico: 'Transporte Escolar',
+  nome_servico: 'Transporte Escolar Gatto',
   slogan: 'Segurança em cada caminho',
   whatsapp: '5549999999999',
   telefone: '(49) 99999-9999',
@@ -150,6 +150,9 @@ function App() {
   const [carregando, setCarregando] = useState(false)
   const [administrador, setAdministrador] = useState(false)
   const [mensagem, setMensagem] = useState('')
+
+  const [totalAcessos, setTotalAcessos] = useState<number | null>(null)
+  const contadorRegistrado = useRef(false)
 
   const [config, setConfig] = useState<ConfigSite>(configuracaoInicial)
   const [carregandoConfig, setCarregandoConfig] = useState(true)
@@ -602,7 +605,6 @@ function App() {
     document.getElementById('gerador-contrato')?.scrollIntoView({ behavior: 'smooth' })
   }
 
-  // Impressão corrigida: abre um documento temporário com o conteúdo do contrato.
   function imprimirContrato() {
     if (!contratoGerado) {
       setMensagemGerador('Gere ou selecione um contrato do histórico antes de imprimir.')
@@ -703,6 +705,27 @@ function App() {
   }, [])
 
   useEffect(() => {
+    if (pagina === '#admin' || contadorRegistrado.current) return
+
+    contadorRegistrado.current = true
+
+    async function registrarAcesso() {
+      const { data, error } = await supabase.rpc('registrar_acesso')
+
+      if (error) {
+        console.error('Erro ao registrar visita:', error.message)
+        return
+      }
+
+      if (data !== null && data !== undefined) {
+        setTotalAcessos(Number(data))
+      }
+    }
+
+    registrarAcesso()
+  }, [pagina])
+
+  useEffect(() => {
     if (pagina === '#admin' && administrador) {
       carregarConfiguracao()
       carregarRotas(false)
@@ -756,7 +779,7 @@ function App() {
         <div style={{ minHeight: '100vh', display: 'grid', placeItems: 'center', background: '#f1f6fc', padding: 20 }}>
           <div style={{ width: '100%', maxWidth: 420, background: '#fff', padding: 35, borderRadius: 18, boxShadow: '0 10px 40px #173b6215' }}>
             <div style={{ textAlign: 'center', marginBottom: 28 }}>
-              <div style={{ fontSize: 48 }}>🚌</div>
+              <img src="/gatto-transporte.png" alt="Transporte Escolar Gatto" style={{ width: 100, height: 100, objectFit: 'contain' }} />
               <h1 style={{ color: '#123c70', marginBottom: 8 }}>Área administrativa</h1>
               <p style={{ color: '#718096' }}>Entre com seu e-mail e senha de administrador.</p>
             </div>
@@ -783,7 +806,7 @@ function App() {
         <div style={{ maxWidth: 1000, margin: 'auto' }}>
           <header style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', flexWrap: 'wrap', gap: 15, background: '#fff', padding: 22, borderRadius: 14 }}>
             <div>
-              <h1 style={{ color: '#123c70', margin: 0 }}>🚌 Painel administrativo</h1>
+              <h1 style={{ color: '#123c70', margin: 0 }}>Transporte Escolar Gatto — Painel administrativo</h1>
               <p style={{ color: '#718096', marginBottom: 0 }}>Gerencie as informações do transporte.</p>
             </div>
             <button onClick={sair} style={{ padding: '12px 20px', background: '#eaf2fb', color: '#174b80', border: 0, borderRadius: 8, cursor: 'pointer', fontWeight: 700 }}>Sair</button>
@@ -1074,8 +1097,11 @@ function App() {
       <header className="header">
         <div className="container nav">
           <a href="#inicio" className="logo">
-            <span className="logo-icon">🚌</span>
-            <span><strong>{config.nome_servico}</strong><small>{config.slogan}</small></span>
+            <img src="/gatto-transporte.png" alt="Transporte Escolar Gatto" className="logo-image" />
+            <span>
+              <strong>{config.nome_servico}</strong>
+              <small>{config.slogan}</small>
+            </span>
           </a>
           <nav className="nav-links">
             <a href="#inicio">Início</a><a href="#sobre">Sobre nós</a><a href="#rotas">Rotas e horários</a><a href="#galeria">Galeria</a><a href="#contato">Contato</a>
@@ -1099,8 +1125,12 @@ function App() {
               <div className="hero-trust">✓ Compromisso com a segurança dos passageiros</div>
             </div>
             <div className="hero-visual">
-              <div className="bus-illustration">🚌</div>
-              <h3>Seu transporte começa aqui</h3>
+              <img
+                src="/gatto-transporte.png"
+                alt="Garfield dando joinha - Transporte Escolar Gatto"
+                className="gatto-hero-image"
+              />
+              <h3>Transporte Escolar Gatto</h3>
               <p>Segurança • Conforto • Pontualidade</p>
               <div className="floating-card"><span>◷</span><div><strong>Pontualidade</strong><small>Respeito ao seu horário</small></div></div>
             </div>
@@ -1189,9 +1219,23 @@ function App() {
 
       <footer className="footer">
         <div className="container footer-content">
-          <div className="logo footer-logo"><span className="logo-icon">🚌</span><span><strong>{config.nome_servico}</strong><small>{config.slogan}</small></span></div>
+          <div className="logo footer-logo">
+            <img src="/gatto-transporte.png" alt="Transporte Escolar Gatto" className="logo-image" />
+            <span>
+              <strong>{config.nome_servico}</strong>
+              <small>{config.slogan}</small>
+            </span>
+          </div>
+
           <p>© {new Date().getFullYear()} {config.nome_servico}. Todos os direitos reservados.</p>
-          <a href="#admin" style={{ color: 'inherit', fontSize: 12 }}>Área administrativa</a>
+
+          <p style={{ fontSize: 13, margin: 0 }}>
+            👁️ Visitas ao site: {totalAcessos === null ? '...' : totalAcessos.toLocaleString('pt-BR')}
+          </p>
+
+          <a href="#admin" style={{ color: 'inherit', fontSize: 12 }}>
+            Área administrativa
+          </a>
         </div>
       </footer>
     </div>
