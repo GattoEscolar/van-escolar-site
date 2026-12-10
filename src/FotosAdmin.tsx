@@ -25,6 +25,7 @@ export default function FotosAdmin() {
 
   const estiloCampo: React.CSSProperties = {
     width: '100%',
+    boxSizing: 'border-box',
     padding: 13,
     border: '1px solid #cbd5e1',
     borderRadius: 8,
@@ -196,6 +197,8 @@ export default function FotosAdmin() {
       padding: 30,
       background: '#fff',
       borderRadius: 14,
+      width: '100%',
+      boxSizing: 'border-box',
     }}>
       <h2 style={{ color: '#123c70', marginTop: 0 }}>
         📷 Gerenciar fotos da galeria
@@ -274,7 +277,7 @@ export default function FotosAdmin() {
       ) : (
         <div style={{
           display: 'grid',
-          gridTemplateColumns: 'repeat(auto-fit, minmax(210px, 1fr))',
+          gridTemplateColumns: 'repeat(auto-fit, minmax(min(210px, 100%), 1fr))',
           gap: 18,
         }}>
           {fotos.map((foto) => (
@@ -282,28 +285,31 @@ export default function FotosAdmin() {
               border: '1px solid #dbe5f0',
               borderRadius: 10,
               padding: 12,
+              minWidth: 0,
               opacity: foto.ativo ? 1 : 0.65,
             }}>
               <div style={{
                 width: '100%',
-                height: 180,
+                height: 240,
                 display: 'flex',
                 alignItems: 'center',
                 justifyContent: 'center',
-                overflow: 'hidden',
                 background: '#f1f5f9',
                 borderRadius: 8,
+                padding: 8,
+                boxSizing: 'border-box',
+                overflow: 'hidden',
               }}>
                 <img
                   src={foto.url_imagem}
                   alt={foto.titulo}
                   loading="lazy"
                   style={{
+                    display: 'block',
                     width: '100%',
                     height: '100%',
                     objectFit: 'contain',
                     objectPosition: 'center',
-                    display: 'block',
                   }}
                 />
               </div>
