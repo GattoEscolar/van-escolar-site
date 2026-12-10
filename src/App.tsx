@@ -1190,7 +1190,7 @@ function App() {
               <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(240px, 1fr))', gap: 20 }}>
                 {fotos.map((foto) => (
                   <article key={foto.id} style={{ background: '#fff', borderRadius: 12, overflow: 'hidden', boxShadow: '0 5px 20px #173b620d' }}>
-                    <img src={foto.url_imagem} alt={foto.titulo} loading="lazy" style={{ width: '100%', height: 230, objectFit: 'cover', display: 'block' }} />
+                    <img src={foto.url_imagem} alt={foto.titulo} loading="lazy" style={{ width: '100%', height: 230, objectFit: 'contain', display: 'block' }} />
                     <div style={{ padding: 18 }}>
                       <h3 style={{ color: '#123c70', margin: '0 0 8px' }}>{foto.titulo}</h3>
                       {foto.legenda && <p style={{ color: '#64748b', margin: 0, lineHeight: 1.6 }}>{foto.legenda}</p>}
