@@ -245,19 +245,25 @@ a {
   font-size: 13px;
 }
 
+/* Cartão de pontualidade: agora fica abaixo do conteúdo, sem sobreposição */
 .floating-card {
-  position: absolute;
-  bottom: 25px;
-  left: -25px;
+  position: relative;
+  bottom: auto;
+  left: auto;
+  align-self: flex-end;
   display: flex;
   align-items: center;
   gap: 13px;
-  padding: 16px 20px;
+  width: fit-content;
+  max-width: 100%;
+  margin-top: 12px;
+  padding: 13px 17px;
   border-radius: 13px;
   background: white;
   box-shadow: 0 12px 35px #173b621a;
   color: #1765b5;
   font-size: 24px;
+  z-index: 1;
 }
 
 .floating-card strong,
@@ -521,8 +527,8 @@ a {
   }
 
   .floating-card {
-    left: 10px;
-    bottom: 10px;
+    align-self: flex-end;
+    margin-top: 12px;
     padding: 12px 14px;
   }
 
