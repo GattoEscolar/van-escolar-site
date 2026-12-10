@@ -284,16 +284,29 @@ export default function FotosAdmin() {
               padding: 12,
               opacity: foto.ativo ? 1 : 0.65,
             }}>
-              <img
-                src={foto.url_imagem}
-                alt={foto.titulo}
-                style={{
-                  width: '100%',
-                  height: 150,
-                  objectFit: 'cover',
-                  borderRadius: 8,
-                }}
-              />
+              <div style={{
+                width: '100%',
+                height: 180,
+                display: 'flex',
+                alignItems: 'center',
+                justifyContent: 'center',
+                overflow: 'hidden',
+                background: '#f1f5f9',
+                borderRadius: 8,
+              }}>
+                <img
+                  src={foto.url_imagem}
+                  alt={foto.titulo}
+                  loading="lazy"
+                  style={{
+                    width: '100%',
+                    height: '100%',
+                    objectFit: 'contain',
+                    objectPosition: 'center',
+                    display: 'block',
+                  }}
+                />
+              </div>
 
               <h4 style={{ color: '#174b80', marginBottom: 5 }}>
                 {foto.titulo}
